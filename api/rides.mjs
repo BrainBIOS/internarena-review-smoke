@@ -22,7 +22,8 @@ createServer((request, response) => {
   const page = positive(searchParams.get('page'), 1);
   const limit = Math.min(positive(searchParams.get('limit'), 10), 50);
   const loop = searchParams.get('loop');
-  const results = rides.filter(ride => !loop || ride.loop === loop);
+  const vehicle = searchParams.get('vehicle');
+  const results = rides.filter(ride => (!loop || ride.loop === loop) && (!vehicle || ride.vehicle === vehicle));
   const start = (page - 1) * limit;
   response.writeHead(200, { 'Content-Type': 'application/json' });
   response.end(JSON.stringify(results.slice(start, start + limit)));
